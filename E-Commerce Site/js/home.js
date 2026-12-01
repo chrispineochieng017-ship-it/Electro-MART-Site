@@ -1,0 +1,29 @@
+import { productCard, escapeHTML } from "./core.js";
+
+const categories = [
+  ["Smartphones", "▣", "Smartphones"], ["Laptops and computers", "▰", "Computers"], ["Tablets", "▱", "Tablets"],
+  ["Televisions", "▭", "Televisions"], ["Gaming consoles", "◈", "Gaming"], ["Headphones and audio", "♫", "Audio"],
+  ["Cameras", "◎", "Cameras"], ["Smartwatches", "◷", "Wearables"], ["Computer accessories", "⌨", "Accessories"],
+  ["Networking equipment", "⌁", "Networking"], ["Printers", "▤", "Printers"], ["Home electronics", "⌂", "Home electronics"]
+];
+
+export function init({ products }) {
+  const app = document.querySelector("#app");
+  const discounted = [...products].filter((product) => product.previousPrice).sort((a, b) => b.previousPrice - b.price - (a.previousPrice - a.price));
+  const newest = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  app.innerHTML = `<section class="hero"><div class="container hero-inner"><div class="hero-copy"><span class="hero-kicker">Smart choices. Better everyday.</span><h1>Find your next<br><span>favourite tech.</span></h1><p>Explore thoughtfully selected devices for work, play and everything in between.</p><div class="hero-actions"><a class="button button-primary" href="products.html">Shop all products <span aria-hidden="true">→</span></a><a class="text-link" href="products.html?sort=discount">Explore offers</a></div><p class="demo-note">Sample catalogue · prices shown in KES</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-device device-phone">▯</div><div class="hero-device device-headphones">◖</div><div class="hero-device device-watch">◷</div><span class="hero-spark">✦</span></div></div></section>
+  <section class="section container"><div class="section-heading"><div><p class="eyebrow">Explore the collection</p><h2>Shop by category</h2></div><a href="products.html" class="text-link">View all products →</a></div><div class="category-grid">${categories.map(([key, icon, label]) => { const sample = products.find((product) => product.category === key); return `<a class="category-card" href="products.html?category=${encodeURIComponent(key)}"><span class="category-icon">${sample ? `<img src="${escapeHTML(sample.image)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/product-placeholder.svg'">` : icon}</span><span>${escapeHTML(label)}</span><small>Shop now →</small></a>`; }).join("")}</div></section>
+  <section class="section section-soft"><div class="container"><div class="section-heading"><div><p class="eyebrow">Handpicked for you</p><h2>Featured products</h2></div><a href="products.html" class="text-link">Shop all →</a></div><div class="product-grid">${products.slice(0, 4).map(productCard).join("")}</div></div></section>
+  <section class="section container"><div class="promo-banner"><div><p class="eyebrow">Make room for good sound</p><h2>Everyday listening,<br>made more immersive.</h2><p>Explore headphones and audio picks from our sample catalogue.</p><a class="button button-light" href="products.html?category=Headphones%20and%20audio">Explore audio</a></div><div class="promo-decoration" aria-hidden="true">♫</div></div></section>
+  <section class="section section-soft"><div class="container"><div class="section-heading"><div><p class="eyebrow">Popular picks</p><h2>Best sellers</h2></div><a href="products.html?sort=popular" class="text-link">See best sellers →</a></div><div class="product-grid">${[...products].sort((a, b) => b.reviews - a.reviews).slice(0, 4).map(productCard).join("")}</div></div></section>
+  <section class="section container"><div class="section-heading"><div><p class="eyebrow">Just arrived</p><h2>New arrivals</h2></div><a href="products.html?sort=newest" class="text-link">See what's new →</a></div><div class="product-grid">${newest.slice(0, 4).map(productCard).join("")}</div></section>
+  <section class="section container"><div class="offer-strip"><div><p class="eyebrow">Demo-only offers</p><h2>Small upgrades. <span>Big everyday difference.</span></h2></div><a class="button button-primary" href="products.html?sort=discount">Shop special offers</a></div></section>
+  <section class="section section-soft"><div class="container"><div class="section-heading centered"><div><p class="eyebrow">Community notes</p><h2>Made for everyday tech life</h2><p class="muted">These are sample testimonials for layout demonstration, not verified customer reviews.</p></div></div><div class="testimonial-grid"><blockquote><span class="quote-mark">“</span><p>A place to compare everyday devices and get a feel for the options.</p><footer>— Demo visitor</footer></blockquote><blockquote><span class="quote-mark">“</span><p>The simple layout makes browsing the sample catalogue feel easy.</p><footer>— Demo visitor</footer></blockquote><blockquote><span class="quote-mark">“</span><p>I like having the details and specs together while I explore.</p><footer>— Demo visitor</footer></blockquote></div></div></section>
+  <section class="section container"><div class="newsletter"><div><p class="eyebrow">Stay in the loop</p><h2>Good tech news, occasionally.</h2><p>Subscribe to a demo newsletter form. No marketing emails are sent.</p></div><form id="newsletter-form"><label class="sr-only" for="newsletter-email">Email address</label><input type="email" id="newsletter-email" placeholder="Your email address" required><button class="button button-primary">Subscribe</button><span class="form-message" aria-live="polite"></span></form></div></section>`;
+  app.addEventListener("submit", (event) => {
+    if (event.target.id !== "newsletter-form") return;
+    event.preventDefault();
+    event.target.querySelector(".form-message").textContent = "Thanks! This demo does not send emails.";
+    event.target.reset();
+  });
+}

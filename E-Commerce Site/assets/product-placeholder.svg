@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Product image unavailable">
+  <rect width="640" height="480" fill="#eef3fa"/>
+  <rect x="220" y="115" width="200" height="180" rx="22" fill="#dbe6f5"/>
+  <path d="M265 264l41-52 28 34 22-26 28 44z" fill="#1265e9"/>
+  <circle cx="280" cy="158" r="13" fill="#1265e9"/>
+  <text x="320" y="350" text-anchor="middle" fill="#62738b" font-family="Arial,sans-serif" font-size="20">Image unavailable</text>
+</svg>
